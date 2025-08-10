@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+  CODY F. WASHINGTON
+  ROCK HILL HIGH SCHOOL
+  UNIT 4 PROJECT: NOTEPAD
+-->
+<html itemtype="http://schema.org/WebPage" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<link rel="preconnect" href="https://fonts.googleapis.com"/>
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+		<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet"/>
+		<title>Notepad</title>
+    <style>
+			body, html {
+				width: 100vw;
+				height: 100vh;
+				margin: 0;
+				padding: 0;
+				overflow: hidden;
+			}
+      
+      .container {
+				width: 100%;
+				height: 100%;
+				background: #f1f1f1;
+				background-image: 
+					linear-gradient(
+						90deg,
+						transparent 50px,
+						#ffb4b8 50px,
+						#ffb4b8 52px,
+						transparent 52px
+					),
+					linear-gradient(#e1e1e1 0.1em, transparent 0.1em);
+				background-size: 100% 30px;
+				position: relative;
+      }
+      
+      .page-control {
+				top: 0;
+				right: 0;
+				width: 50px;
+				height: 50px;
+				position: absolute;
+      }
+      
+      .page-control button {
+        top: 0;
+        left: 0;
+				padding: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+				cursor: pointer;
+				position: absolute;
+      }
+      
+      .page-control button:focus {
+        outline: none;
+      }
+      
+      .page-control--forward {
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+				opacity: 0.25;
+        background: #eee5e5;
+      }
+      
+      .page-control--backward {
+        clip-path: polygon(0 0, 0 100%, 100% 100%);
+        background: #f1e8e8;
+        box-shadow: -3px 3px 5px rgba(0, 0, 0, 0.5);
+      }
+
+			.page-input {
+				font-family: 'Indie Flower', 'Times New Roman', Times, serif;
+				font-size: medium;
+				background: transparent;
+				border: transparent;
+				width: 100%;
+				height: 100%;
+				margin-top: 5px;
+				margin-left: 55px;
+				line-height: 30px;
+				resize: none;
+				box-sizing: border-box;  
+				overflow-wrap: break-word;       
+        white-space: pre-wrap; 
+			}
+
+			.page-input:focus {
+				outline: none;
+			}
+    </style>
+		<script type="module">
+			const pageInput = document.querySelector(".page-input");
+			const pageForward = document.querySelector(".page-control--forward");
+			const pageBackward = document.querySelector(".page-control--backward");
+
+			let currentPage = 0;
+
+			loadPage(currentPage);
+
+			pageForward.addEventListener("click", (event) => {
+				savePage();
+				currentPage++;
+				loadPage(currentPage)
+			});
+			pageBackward.addEventListener("click", (event) => {
+				if(currentPage === 0) {
+					return;
+				}
+				currentPage--;
+				loadPage(currentPage);
+			})
+
+			pageInput.addEventListener("input", (event) => {
+				savePage();
+			})
+			
+			function savePage() {
+				const content = pageInput.value;
+				if (content) {
+					localStorage.setItem(`page-[${currentPage}]`, JSON.stringify(content));
+				} else {
+					localStorage.removeItem(`page-[${currentPage}]`)
+				}
+			}
+
+			function loadPage(pageNumber) {
+				const content = JSON.parse(localStorage.getItem(`page-[${pageNumber}]`));
+				pageInput.value = content? content: "";
+			}
+		</script>
+  </head>
+  <body>
+    <section class="container">
+      <div class="page-control">
+        <button class="page-control--forward"></button>
+        <button class="page-control--backward"></button>
+      </div>
+			<textarea class="page-input"></textarea>
+    </section>
+  </body>
+</html>
